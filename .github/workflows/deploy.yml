@@ -48,9 +48,8 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    environment:
-      name: production
-      url: https://joeysheridan.com
+    # No `environment:` here on purpose: it would change the OIDC subject claim,
+    # and the AWS role trusts only `repo:Agamago/Website:ref:refs/heads/main`.
     steps:
       - uses: actions/download-artifact@v4
         with:
