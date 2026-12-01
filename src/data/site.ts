@@ -91,7 +91,7 @@ export const workProjects: Project[] = [
     blurb: 'Standardized ingestion and a shared data model for lab instruments. Kept general.',
     kind: 'Case study',
     status: 'planned',
-    tags: ['Airflow', 'SQL Server', 'Python', 'Go'],
+    tags: ['Airflow', 'SQL Server', 'Python'],
   },
   {
     id: 'work / 02',
