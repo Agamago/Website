@@ -9,6 +9,14 @@ on:
 permissions:
   contents: read
 
+# Not secrets: these identify the AWS resources in infra/ (see `terraform output`).
+# A repository variable with the same name overrides each one.
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-west-1' }}
+  SITE_BUCKET: ${{ vars.SITE_BUCKET || 'joeysheridan-com-site' }}
+  CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID || 'ECD86AWECPCDA' }}
+  AWS_DEPLOY_ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN || 'arn:aws:iam::247874092204:role/joeysheridan-com-site-github-deploy' }}
+
 concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: true
@@ -34,8 +42,8 @@ jobs:
 
   deploy:
     needs: build
-    # Runs only on main, and only once the AWS variables exist (see infra/README.md).
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.AWS_DEPLOY_ROLE_ARN != ''
+    # Runs only for main (pushes and manual runs), never for pull requests.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -50,13 +58,13 @@ jobs:
           path: dist
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
+          role-to-assume: ${{ env.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
       - name: Upload hashed assets (cached for a year)
-        run: aws s3 sync dist/_astro "s3://${{ vars.SITE_BUCKET }}/_astro" --cache-control "public,max-age=31536000,immutable"
+        run: aws s3 sync dist/_astro "s3://${{ env.SITE_BUCKET }}/_astro" --cache-control "public,max-age=31536000,immutable"
       - name: Upload everything else (always revalidated)
-        run: aws s3 sync dist "s3://${{ vars.SITE_BUCKET }}" --delete --exclude "_astro/*" --cache-control "public,max-age=0,must-revalidate"
+        run: aws s3 sync dist "s3://${{ env.SITE_BUCKET }}" --delete --exclude "_astro/*" --cache-control "public,max-age=0,must-revalidate"
       - name: Remove stale hashed assets
-        run: aws s3 sync dist/_astro "s3://${{ vars.SITE_BUCKET }}/_astro" --delete --cache-control "public,max-age=31536000,immutable"
+        run: aws s3 sync dist/_astro "s3://${{ env.SITE_BUCKET }}/_astro" --delete --cache-control "public,max-age=31536000,immutable"
       - name: Invalidate CloudFront
-        run: aws cloudfront create-invalidation --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" --paths "/*"
+        run: aws cloudfront create-invalidation --distribution-id "${{ env.CLOUDFRONT_DISTRIBUTION_ID }}" --paths "/*"

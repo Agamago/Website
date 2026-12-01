@@ -10,30 +10,24 @@ Terraform for hosting joeysheridan.com on AWS:
 
 Expected cost at personal-site traffic: about $1/month, mostly the hosted zone.
 
-## First-time setup
+## Current state
 
-Needs Terraform 1.6+ and AWS credentials for the account that owns the `joeysheridan.com` hosted zone.
+The stack is live in account 247874092204. It was first created through the AWS API on 2026-12-01 with the same settings as these files, and `imports.tf` lets Terraform adopt it.
+
+The deploy workflow has the resource IDs built in, so deploys need no GitHub setup. The one optional setting is the repository variable `PUBLIC_CONTACT_EMAIL` (**Settings > Secrets and variables > Actions > Variables**), which shows the Email link on the site.
+
+## Bringing it under Terraform
+
+Needs Terraform 1.6+ and AWS credentials for the account.
 
 ```sh
 cd infra
 terraform init
-terraform plan      # review: about 20 resources, all new
-terraform apply     # the certificate validation step takes a few minutes
+terraform plan      # should show ~20 imports and few or no changes
+terraform apply
 ```
 
-If the account already has a GitHub OIDC provider, add `-var create_github_oidc_provider=false`.
-
-Then in GitHub, under **Settings > Secrets and variables > Actions > Variables**, add these variables from `terraform output`:
-
-| Variable | From output |
-| --- | --- |
-| `AWS_DEPLOY_ROLE_ARN` | `deploy_role_arn` |
-| `AWS_REGION` | `aws_region` |
-| `SITE_BUCKET` | `bucket_name` |
-| `CLOUDFRONT_DISTRIBUTION_ID` | `cloudfront_distribution_id` |
-| `PUBLIC_CONTACT_EMAIL` | the email to show on the site |
-
-The next push to `main` (or a manual run of the workflow) deploys the site. Until `AWS_DEPLOY_ROLE_ARN` is set, the workflow only builds.
+After that apply succeeds, `imports.tf` can be deleted.
 
 ## State
 
