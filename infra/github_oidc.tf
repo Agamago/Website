@@ -34,7 +34,12 @@ data "aws_iam_policy_document" "deploy_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repository}:ref:refs/heads/${var.github_deploy_branch}"]
+      # GitHub now issues subjects with immutable owner/repo IDs
+      # ("repo:Agamago@36169085/Website@1470613053:..."); accept both forms.
+      values = [
+        "repo:${var.github_repository}:ref:refs/heads/${var.github_deploy_branch}",
+        "repo:${var.github_repository_with_ids}:ref:refs/heads/${var.github_deploy_branch}",
+      ]
     }
   }
 }
