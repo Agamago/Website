@@ -16,6 +16,12 @@ variable "github_repository" {
   default     = "Agamago/Website"
 }
 
+variable "github_repository_with_ids" {
+  description = "Same repo in GitHub's ID-qualified OIDC subject form: owner@owner_id/name@repo_id."
+  type        = string
+  default     = "Agamago@36169085/Website@1470613053"
+}
+
 variable "github_deploy_branch" {
   description = "Only pushes to this branch can assume the deploy role."
   type        = string
