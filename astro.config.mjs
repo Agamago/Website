@@ -8,7 +8,11 @@ export default defineConfig({
   // Each page builds to /path/index.html; the CloudFront function in infra/ maps /path/ to it.
   trailingSlash: 'ignore',
   // Contact was folded into About (2026-12-02).
-  redirects: { '/contact': '/about/#contact' },
+  redirects: {
+    '/contact': '/about/#contact',
+    '/philosophy': '/manifesto/',
+    '/notes': '/manifesto/',
+  },
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
 });

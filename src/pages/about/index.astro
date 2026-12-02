@@ -2,7 +2,6 @@
 import { mottos } from '../../data/philosophy';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import Headshot from '../../components/Headshot.astro';
 import { site } from '../../data/site';
 
 const facts = [
@@ -76,7 +75,6 @@ const channels = [
   <PageHead path={[{ label: 'about' }]} title="About" motto={mottos.about} />
 
   <section class="wrap intro">
-    <Headshot />
     <div class="story">
       <p class="lede">
         I'm a senior data engineer who builds the platforms that move and store data, and the AI systems that sit on top of
@@ -165,14 +163,6 @@ const channels = [
     gap: 32px;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-  }
-  .intro > :global(.shot) {
-    max-width: 300px;
-  }
-  @media (min-width: 800px) {
-    .intro {
-      grid-template-columns: 300px minmax(0, 1fr);
-    }
   }
   .story {
     display: grid;

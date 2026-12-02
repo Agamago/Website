@@ -1,6 +1,6 @@
 ---
 // Goal on top, three pillars of principles, foundation underneath.
-// Each principle links to its section on /philosophy/.
+// Each principle links to its section on /manifesto/.
 import { pillars, goal, foundation } from '../data/philosophy';
 ---
 <div class="temple">
@@ -18,7 +18,7 @@ import { pillars, goal, foundation } from '../data/philosophy';
         <ol>
           {p.principles.map((x) => (
             <li>
-              <a href={`/philosophy/#p${x.n}`}>
+              <a href={`/manifesto/#p${x.n}`}>
                 <span class="mono ink">{x.n}</span>
                 <span class="t">{x.title}</span>
               </a>

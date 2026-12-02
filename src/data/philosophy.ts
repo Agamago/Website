@@ -1,5 +1,5 @@
 // Joey's data philosophy: nine principles in three pillars.
-// Source of truth for the home pillars section and /philosophy/.
+// Source of truth for the home manifesto section and /manifesto/.
 // Long-form drafts live in the "Joey Sheridan data philosophy" doc.
 
 export type Principle = {
@@ -39,10 +39,10 @@ export const pillars: Pillar[] = [
     principles: [
       {
         n: '01',
-        title: 'Data is truth. Everything else is a guess.',
-        mottos: ['Truth is measured, not assumed.', 'Good data is inconvenient.', 'Opinions are hypotheses. Data is the test.'],
+        title: 'Truth is measured, not assumed.',
+        mottos: ['Data is truth. Everything else is a guess.', 'Good data is inconvenient.', 'Opinions are hypotheses. Data is the test.'],
         body: [
-          'Every organization runs on stories: what customers want, why a process fails, which tool is best. Most of those stories are guesses that were never checked. Data is the one input that doesn’t care who is senior in the room. Its job is to settle questions, not decorate slides.',
+          'Every organization runs on stories: what customers want, why a process fails, which tool is best. Most of those stories are guesses that were never checked. Data can be wrong too, which is exactly why it has to be measured: measurement is how a team earns confidence in an answer instead of assuming it. Done well, data is the one input that doesn’t care who is senior in the room. Its job is to settle questions, not decorate slides.',
           'That’s why the most valuable data is often unwelcome. A dashboard that only confirms what everyone believed is a mirror, not an instrument. Systems should make the uncomfortable answer easy to find and hard to argue with: traceable to its source, reproducible, and in front of the people who need it.',
         ],
         practice: 'Capture raw data before interpreting it, keep lineage from every number back to its source, and design reports to answer a question rather than show off a metric.',
@@ -59,10 +59,10 @@ export const pillars: Pillar[] = [
       },
       {
         n: '03',
-        title: 'The best data comes from machines, not people.',
-        mottos: ['Measure it. Don’t ask about it.', 'Automate the capture, humanize the insight.'],
+        title: 'Capture reality. Don’t transcribe it.',
+        mottos: ['Capture at the source.', 'Observe directly. Report automatically.', 'Automate the capture, humanize the insight.'],
         body: [
-          'People are brilliant at judgment and terrible at transcription. Hand-entered data drifts: fields get skipped, units get guessed, timestamps get rounded to “this morning.” Instruments, logs and event streams record what happened, when it happened, the same way every time.',
+          'Human-generated data has real value, but people are brilliant at judgment and terrible at transcription. Hand-entered data drifts: fields get skipped, units get guessed, timestamps get rounded to “this morning.” Instruments, logs and event streams record what happened, when it happened, the same way every time.',
           'The strongest pipelines move capture as close to the source as possible and keep people for what only people can supply: context, labels, decisions and the question worth asking.',
         ],
         practice: 'Ingest straight from instruments, APIs and logs; store raw, timestamped records; and treat every manual entry field as a candidate for automation.',
@@ -85,10 +85,10 @@ export const pillars: Pillar[] = [
       },
       {
         n: '05',
-        title: 'If you have to teach it, redesign it.',
-        mottos: ['Absorb complexity. Deliver simplicity.', 'Nobody reads the manual. Build like it.'],
+        title: 'Absorb complexity. Deliver simplicity.',
+        mottos: ['Design for intuition, not instruction.', 'Complexity belongs under the hood.', 'If you have to teach it, redesign it.'],
         body: [
-          'Modern games don’t stop to teach you how to walk or jump. They build on instincts the player already has, so the game feels like an extension of your hands. Data systems should work the same way. If a new analyst needs a two-hour walkthrough to find the right table, the problem is the design, not the analyst.',
+          'Modern games don’t stop to teach you how to walk or jump. They build on instincts the player already has, so the game feels like an extension of your hands. Data systems should work the same way: the engineering complexity is the builder’s job to absorb, never the user’s to carry. If a new analyst needs a two-hour walkthrough to find the right table, the problem is the design, not the analyst.',
           'Intuitive design is how data cultures form. When the obvious path is the correct one, people explore on their own. Exploration turns into self-service, self-service into trust, and frictionless use is what makes automation stick instead of being worked around.',
         ],
         practice: 'Consistent naming, discoverable catalogs, sensible defaults, one obvious way to do common tasks, and testing a system by watching someone new use it.',
@@ -111,18 +111,18 @@ export const pillars: Pillar[] = [
     principles: [
       {
         n: '07',
-        title: 'Models inherit their data.',
-        mottos: ['AI is downstream of data.', 'Every model is a mirror of its pipeline.'],
+        title: 'Intelligence is built upstream.',
+        mottos: ['Models inherit their data.', 'Models amplify what they consume.', 'AI is downstream of data.'],
         body: [
           'An intelligent system is only as strong as the data it learns from and the data it can reach at runtime. A model trained on biased, stale or mislabeled data doesn’t fix those flaws. It learns them, scales them and states them with confidence.',
-          'That makes data engineering the foundation of applied AI, not a support function. The teams that win with AI won’t have the cleverest prompts. They’ll have the cleanest, best-governed data feeding their models.',
+          'Effective AI starts well before anyone picks a model. That makes data engineering the foundation of applied AI, not a support function. The teams that win with AI won’t have the cleverest prompts. They’ll have the cleanest, best-governed data feeding their models.',
         ],
         practice: 'Curate and version training and evaluation data, keep test sets that reflect the real world, evaluate retrieval separately from generation, and trace model errors back to their data.',
       },
       {
         n: '08',
         title: 'Give AI senses.',
-        mottos: ['Intelligence without grounding is just eloquence.', 'Context beats cleverness.'],
+        mottos: ['Ground intelligence in the real world.', 'Give models more than memory.', 'Intelligence without grounding is just eloquence.'],
         body: [
           'Today’s AI lives in a relative space: fluent in language but blind to the physical and operational world that real systems depend on. On its own it can only reason about the words it’s given, so it fills gaps with plausible guesses.',
           'The path forward is to give AI senses. Ontologies and knowledge graphs model the world in a form a machine can navigate, and tools let a model query live systems, read real measurements and act within guardrails. Grounded this way, AI stops narrating and starts operating.',
@@ -134,7 +134,7 @@ export const pillars: Pillar[] = [
         title: 'Change your mind when the data does.',
         mottos: ['Strong opinions, loosely held, quickly updated.', 'Every experiment is a data point.'],
         body: [
-          'Nobody is right every time, but a person or a system can be right more often by updating quickly when the evidence changes. The real failure isn’t being wrong. It’s staying wrong because a decision was expensive, public, or someone’s favorite. If data is truth, it has to be allowed to overrule you.',
+          'Nobody is right every time, but a person or a system can be right more often by updating quickly when the evidence changes. The real failure isn’t being wrong. It’s staying wrong because a decision was expensive, public, or someone’s favorite. If truth is measured, the measurement has to be allowed to overrule you.',
           'Systems should make pivoting cheap: disposable prototypes, small experiments, swappable components, and metrics honest enough to show when an idea isn’t working.',
         ],
         practice: 'Prototype before committing, define what “not working” looks like up front, keep components swappable, and write decisions down so they can be revisited with new data.',
