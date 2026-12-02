@@ -1,17 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { site, labProjects, workProjects } from '../data/site';
+import { site, labProjects, workProjects, philosophies } from '../data/site';
 
-// Placeholder statement until Joey writes his data-philosophy headlines.
-const statement = { lead: 'Garbage in is a', hit: 'design flaw.' };
+const statement = philosophies[0];
 const featured = [labProjects[0], labProjects[1], workProjects[0]];
 const areas = ['Data Pipelines', 'Database Management', 'Data Infrastructure', 'AI Engineering', 'Data Analysis', 'Machine Learning'];
 ---
 <Base>
   <section class="wrap hero">
     <div class="copy">
-      <span class="mono muted">joey / home · philosophy 01 <span class="sample">placeholder</span></span>
+      <span class="mono muted">joey / home · philosophy 01</span>
       <h1 class="display statement">{statement.lead} <span class="ink">{statement.hit}</span></h1>
       <p class="role">{site.title} <span class="ink">/</span> Data infrastructure <span class="ink">+</span> applied AI</p>
       <p class="say">
@@ -50,6 +49,19 @@ const areas = ['Data Pipelines', 'Database Management', 'Data Infrastructure', '
   </section>
 
   <section class="wrap block">
+    <div class="block-head"><h2 class="h-section">How I think about data</h2><span class="mono muted">{philosophies.length} principles</span></div>
+    <ol class="principles">
+      {philosophies.map((p, i) => (
+        <li class:list={['panel', { crop: i === 0 }]}>
+          <span class="mono ink">philosophy {String(i + 1).padStart(2, '0')}</span>
+          <b>{p.lead} {p.hit}</b>
+          <p>{p.line}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap block">
     <div class="block-head"><h2 class="h-section">Selected work</h2><a class="mono" href="/lab/">All projects →</a></div>
     <div class="grid-cards">
       {featured.map((p, i) => <ProjectCard project={p} featured={i === 0} />)}
@@ -72,7 +84,8 @@ const areas = ['Data Pipelines', 'Database Management', 'Data Infrastructure', '
   }
   .statement {
     margin-top: 12px;
-    font-size: clamp(42px, 8vw, 104px);
+    /* Sized so the longest word ("INCONVENIENT.") fits the column. */
+    font-size: clamp(30px, 8.2vw, 66px);
   }
   .role {
     font-stretch: 112%;
@@ -83,6 +96,9 @@ const areas = ['Data Pipelines', 'Database Management', 'Data Infrastructure', '
   }
   .role .ink {
     font-weight: 800;
+  }
+  .copy {
+    min-width: 0;
   }
   .say {
     margin: 0 0 24px;
@@ -177,6 +193,32 @@ const areas = ['Data Pipelines', 'Database Management', 'Data Infrastructure', '
     .areas {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+  }
+  .principles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 12px;
+  }
+  .principles li {
+    padding: 18px;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .principles b {
+    font-stretch: 118%;
+    font-weight: 820;
+    font-size: 20px;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .principles p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 15px;
   }
   .areas li {
     background: var(--color-surface);

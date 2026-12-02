@@ -110,3 +110,28 @@ export const workProjects: Project[] = [
     tags: ['PostgreSQL', 'AWS Lambda', 'LangChain'],
   },
 ];
+
+// Joey's data philosophies. The first one is the home headline; `hit` is the accent part.
+// Draft wording (2026-12-01), pending Joey's final picks.
+export const philosophies = [
+  {
+    lead: 'Good data is',
+    hit: 'inconvenient.',
+    line: 'The most valuable data tells you what you didn’t want to hear.',
+  },
+  {
+    lead: 'Models inherit',
+    hit: 'their data.',
+    line: 'An intelligent system is only as strong as the data it learns from.',
+  },
+  {
+    lead: 'Make the right way',
+    hit: 'the only way.',
+    line: 'Keys, constraints and idempotent loads enforce best practice by design, not by memo.',
+  },
+  {
+    lead: 'Be wrong fast.',
+    hit: 'Pivot faster.',
+    line: 'The only way to be right every time is to change your mind when the evidence does.',
+  },
+];
