@@ -2,13 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Pillars from '../../components/Pillars.astro';
-import { pillars, mottos } from '../../data/philosophy';
+import { pillars } from '../../data/philosophy';
 ---
-<Base title="Philosophy" description="How Joey Sheridan thinks about data and AI: nine principles in three pillars, Truth, Design and Intelligence.">
+<Base title="Manifesto" description="The Data Engineer's Manifesto: how Joey Sheridan thinks about data and AI, in nine principles across three pillars.">
   <PageHead
-    path={[{ label: 'philosophy' }]}
-    title="How I think about data"
-    motto={`${mottos.hero.lead} ${mottos.hero.hit}`}
+    path={[{ label: 'manifesto' }]}
+    title="The Data Engineer’s Manifesto"
     lede="Nine principles in three pillars. Truth is about the data itself, Design about the systems around it, and Intelligence about what learns from it."
   />
   <section class="wrap"><Pillars /></section>
@@ -22,7 +21,7 @@ import { pillars, mottos } from '../../data/philosophy';
       {p.principles.map((x) => (
         <article class="principle" id={`p${x.n}`}>
           <div class="rail">
-            <span class="mono ink">philosophy {x.n}</span>
+            <span class="mono ink">principle {x.n}</span>
           </div>
           <div class="body">
             <h3>{x.title}</h3>

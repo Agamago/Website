@@ -7,12 +7,19 @@ import Pillars from '../components/Pillars.astro';
 
 const statement = mottos.hero;
 const featured = [labProjects[0], labProjects[1], workProjects[0]];
-const areas = ['Data Pipelines', 'Database Management', 'Data Infrastructure', 'AI Engineering', 'Data Analysis', 'Machine Learning'];
+const areas = [
+  { name: 'Data Engineering', sub: 'Ingestion · Transformation · Orchestration' },
+  { name: 'Data Architecture', sub: 'Modeling · Storage · Governance' },
+  { name: 'Platform Engineering', sub: 'Infrastructure · Deployment · Reliability' },
+  { name: 'Applied AI', sub: 'Agents · RAG · Knowledge Systems' },
+  { name: 'Analytical Engineering', sub: 'Semantic Layers · Metrics · Decision Support' },
+  { name: 'Machine Learning', sub: 'Prediction · Inference · Evaluation' },
+];
 ---
 <Base>
   <section class="wrap hero">
     <div class="copy">
-      <span class="mono muted">joey / home · philosophy</span>
+      <span class="mono muted">joey / home</span>
       <h1 class="display statement">{statement.lead} <span class="ink">{statement.hit}</span></h1>
       <p class="role">{site.title} <span class="ink">/</span> Data infrastructure <span class="ink">+</span> applied AI</p>
       <p class="say">
@@ -21,16 +28,6 @@ const areas = ['Data Pipelines', 'Database Management', 'Data Infrastructure', '
       <div class="row">
         <a class="btn btn-primary" href="/lab/">Explore the lab →</a>
         <a class="btn btn-ghost" href="/work/">See my work</a>
-      </div>
-    </div>
-    <div class="side">
-      <div class="panel crop headshot"><span class="mono muted">Headshot · 4:5</span></div>
-      <div class="panel mini">
-        <div class="mrow"><span class="muted">home-lakehouse</span><span class="status off">Coming soon</span></div>
-        <div class="bars" aria-hidden="true">
-          <span style="height:40%"></span><span style="height:55%"></span><span style="height:48%"></span><span style="height:70%"></span><span style="height:62%"></span><span style="height:85%"></span><span class="hi" style="height:100%"></span>
-        </div>
-        <div class="mrow"><span class="muted">pipeline status</span><span class="sample">sample</span></div>
       </div>
     </div>
   </section>
@@ -42,16 +39,16 @@ const areas = ['Data Pipelines', 'Database Management', 'Data Infrastructure', '
   </div>
 
   <section class="wrap block">
-    <div class="block-head"><h2 class="h-section">What I build</h2><span class="mono muted">6 areas</span></div>
+    <div class="block-head"><h2 class="h-section">Engineering capabilities</h2><span class="mono muted">{areas.length} domains</span></div>
     <ul class="areas">
       {areas.map((a, i) => (
-        <li><span class="mono ink">{String(i + 1).padStart(2, '0')}</span><b>{a}</b></li>
+        <li><span class="mono ink">{String(i + 1).padStart(2, '0')}</span><b>{a.name}</b><span class="sub muted">{a.sub}</span></li>
       ))}
     </ul>
   </section>
 
   <section class="wrap block">
-    <div class="block-head"><h2 class="h-section">How I think about data</h2><a class="mono" href="/philosophy/">Read the philosophy →</a></div>
+    <div class="block-head"><h2 class="h-section">The Data Engineer’s Manifesto</h2><a class="mono" href="/manifesto/">Read the manifesto →</a></div>
     <Pillars />
   </section>
 
@@ -72,14 +69,13 @@ const areas = ['Data Pipelines', 'Database Management', 'Data Infrastructure', '
   }
   @media (min-width: 900px) {
     .hero {
-      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
       padding-block: 72px 56px;
     }
   }
   .statement {
     margin-top: 12px;
     /* Sized so the longest word fits the column at every width. */
-    font-size: clamp(30px, 8.2vw, 66px);
+    font-size: clamp(30px, 8.2vw, 84px);
   }
   .role {
     font-stretch: 112%;
@@ -98,51 +94,6 @@ const areas = ['Data Pipelines', 'Database Management', 'Data Infrastructure', '
     margin: 0 0 24px;
     max-width: 52ch;
     color: var(--color-muted);
-  }
-  .side {
-    display: grid;
-    gap: 12px;
-    align-content: start;
-    max-width: 260px;
-  }
-  @media (min-width: 900px) {
-    .side {
-      max-width: 360px;
-    }
-  }
-  .headshot {
-    aspect-ratio: 4 / 5;
-    display: grid;
-    place-items: center;
-    background: repeating-linear-gradient(135deg, var(--color-surface) 0 12px, var(--color-surface-2) 12px 24px);
-  }
-  .mini {
-    padding: 12px 14px;
-    display: grid;
-    gap: 8px;
-  }
-  .mrow {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-  }
-  .bars {
-    display: flex;
-    gap: 3px;
-    align-items: flex-end;
-    height: 34px;
-  }
-  .bars span {
-    flex: 1;
-    background: var(--color-data-1);
-    opacity: 0.8;
-  }
-  .bars span.hi {
-    background: var(--color-accent);
-    opacity: 1;
   }
   .meta-strip {
     border-block: 1px solid var(--color-line);
@@ -193,6 +144,9 @@ const areas = ['Data Pipelines', 'Database Management', 'Data Infrastructure', '
     padding: 16px;
     display: grid;
     gap: 6px;
+  }
+  .areas .sub {
+    font-size: 14px;
   }
   .areas b {
     font-stretch: 115%;
