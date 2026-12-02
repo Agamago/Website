@@ -4,6 +4,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { site, labProjects, workProjects } from '../data/site';
 import { mottos } from '../data/philosophy';
 import Pillars from '../components/Pillars.astro';
+import Headshot from '../components/Headshot.astro';
 
 const statement = mottos.hero;
 const featured = [labProjects[0], labProjects[1], workProjects[0]];
@@ -12,7 +13,7 @@ const areas = ['Data Pipelines', 'Database Management', 'Data Infrastructure', '
 <Base>
   <section class="wrap hero">
     <div class="copy">
-      <span class="mono muted">joey / home · philosophy</span>
+      <span class="mono muted">joey / home</span>
       <h1 class="display statement">{statement.lead} <span class="ink">{statement.hit}</span></h1>
       <p class="role">{site.title} <span class="ink">/</span> Data infrastructure <span class="ink">+</span> applied AI</p>
       <p class="say">
@@ -24,7 +25,7 @@ const areas = ['Data Pipelines', 'Database Management', 'Data Infrastructure', '
       </div>
     </div>
     <div class="side">
-      <div class="panel crop headshot"><span class="mono muted">Headshot · 4:5</span></div>
+      <Headshot />
       <div class="panel mini">
         <div class="mrow"><span class="muted">home-lakehouse</span><span class="status off">Coming soon</span></div>
         <div class="bars" aria-hidden="true">
@@ -109,12 +110,6 @@ const areas = ['Data Pipelines', 'Database Management', 'Data Infrastructure', '
     .side {
       max-width: 360px;
     }
-  }
-  .headshot {
-    aspect-ratio: 4 / 5;
-    display: grid;
-    place-items: center;
-    background: repeating-linear-gradient(135deg, var(--color-surface) 0 12px, var(--color-surface-2) 12px 24px);
   }
   .mini {
     padding: 12px 14px;

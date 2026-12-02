@@ -16,11 +16,12 @@ export type Pillar = {
   principles: Principle[];
 };
 
-// Page-level mottos chosen by Joey (2026-12-01).
+// Page-level mottos chosen by Joey (2026-12-01, hero and lab updated 2026-12-02).
 export const mottos = {
-  hero: { lead: 'Truth is measured,', hit: 'not assumed.' },
+  hero: { lead: 'Turning complexity', hit: 'into capability.' },
+  philosophy: 'Truth is measured, not assumed.',
   work: 'Make the right way the only way.',
-  lab: 'Every experiment is a data point.', // draft, still being workshopped
+  lab: 'Build. Break. Discover.',
   lakehouse: 'Design for the domain. Engineer for scale.',
   askResume: 'Give AI senses.',
   medallion: 'Every layer earns more trust.', // draft

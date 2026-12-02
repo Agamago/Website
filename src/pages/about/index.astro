@@ -2,42 +2,121 @@
 import { mottos } from '../../data/philosophy';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import Headshot from '../../components/Headshot.astro';
 import { site } from '../../data/site';
+
+const facts = [
+  { k: 'Role', v: 'Senior Data Engineer' },
+  { k: 'Experience', v: '5+ years' },
+  { k: 'Based in', v: 'Simi Valley, CA' },
+  { k: 'Status', v: 'U.S. citizen' },
+];
+
+const experience = [
+  {
+    org: 'HRL Laboratories',
+    note: 'an IBM company',
+    roles: [
+      { title: 'Engineer III', when: 'Jan 2026 – now' },
+      { title: 'Engineer II', when: 'May 2024 – Jan 2026' },
+    ],
+    points: [
+      'First data engineer and sole backend engineer. Designed and own the cleanroom data platform: one data model for every instrument, run on Airflow and SQL Server.',
+      'Work with instrument owners to turn tool-specific test requirements into reusable ingestion and schemas, cutting new-instrument onboarding from weeks to days.',
+      'Leading a load-reliability redesign (in progress) so every load is safe to re-run as volume grows.',
+      'Built production inference and model-management tooling with an ML scientist for defect detection, and tuned GPU inference to roughly twice the speed.',
+      'Prototyped an on-prem Iceberg lakehouse and an agent-readable knowledge graph for AI-assisted engineering.',
+    ],
+    tags: ['Airflow', 'SQL Server', 'Python', 'GPU inference', 'Iceberg', 'Knowledge graphs'],
+  },
+  {
+    org: 'Summit Advisory Team',
+    note: 'contract',
+    roles: [{ title: 'Data Consultant', when: 'Mar 2024 – May 2024' }],
+    points: ["Designed BigQuery data models and Looker dashboards for Wendy's Oracle-to-GCP migration."],
+    tags: ['BigQuery', 'Looker', 'GCP'],
+  },
+  {
+    org: 'Katch Entertainment Data',
+    note: 'remote',
+    roles: [
+      { title: 'Senior Backend Engineer', when: 'Jul 2022 – Jan 2024' },
+      { title: 'Database Engineer', when: 'Jan 2021 – Jul 2022' },
+    ],
+    points: [
+      'Designed and owned the relational backend behind the core content-metadata and analytics product, working directly with the CPO and CTO.',
+      'Shipped a production RAG agent with vector search and semantic retrieval inside the analytics platform.',
+      'Built and ran Python / AWS Lambda REST APIs for enterprise clients including Paramount, Warner Bros., Meta and AMC.',
+      'Led the move from GCP Cloud SQL to AWS Aurora Serverless for scale and cost control.',
+    ],
+    tags: ['PostgreSQL', 'Aurora', 'AWS Lambda', 'LangChain', 'RAG'],
+  },
+];
 
 const skills = [
   { group: 'Core engineering', items: ['Python', 'SQL / T-SQL', 'Relational modeling', 'SQL Server', 'PostgreSQL', 'Aurora', 'BigQuery'] },
-  { group: 'Data & infrastructure', items: ['Airflow', 'ETL / ELT', 'Idempotent pipelines', 'Query tuning', 'FastAPI', 'Docker', 'AWS', 'GCP'] },
+  { group: 'Data & infrastructure', items: ['Airflow', 'ETL / ELT', 'Idempotent pipelines', 'Query tuning', 'Concurrency', 'FastAPI', 'Docker', 'AWS', 'GCP'] },
   { group: 'Applied AI', items: ['RAG agents', 'Vector search', 'LangChain', 'FAISS', 'LLM apps', 'Computer-vision inference'] },
   { group: 'Exploring', items: ['Iceberg', 'Trino', 'dbt', 'MLflow', 'Kubernetes', 'Terraform', 'Knowledge graphs', 'MCP'] },
 ];
-const timeline = [
-  { when: '2024 – now', where: 'HRL Laboratories', what: 'Engineer III (promoted from Engineer II). First data engineer and sole backend engineer.' },
-  { when: '2024', where: 'Summit Advisory Team', what: 'Data consultant. BigQuery models and Looker dashboards for a cloud migration.' },
-  { when: '2021 – 2024', where: 'Katch Entertainment Data', what: 'Senior Backend Engineer, earlier Database Engineer. Data backend, APIs and a production RAG agent.' },
+
+const education = [
+  { school: 'Johns Hopkins University', what: 'M.S. Artificial Intelligence', when: 'In progress' },
+  { school: 'Chapman University', what: 'B.S. Computer Science', when: '2022' },
 ];
+
+const channels = [
+  site.email && { label: 'Email', value: site.email, href: `mailto:${site.email}` },
+  site.linkedin && { label: 'LinkedIn', value: 'in/joey-sheridan', href: site.linkedin },
+  { label: 'GitHub', value: site.github.replace('https://', ''), href: site.github },
+  { label: 'Résumé', value: 'PDF download', href: site.resume },
+].filter(Boolean) as { label: string; value: string; href: string }[];
 ---
-<Base title="About" description={`About ${site.name}: ${site.title}, data infrastructure and applied AI.`}>
+<Base title="About" description={`About ${site.name}: ${site.title}, data infrastructure and applied AI. Experience, skills and contact.`}>
   <PageHead path={[{ label: 'about' }]} title="About" motto={mottos.about} />
-  <section class="wrap about">
-    <div class="panel crop headshot"><span class="mono muted">Headshot · 4:5</span></div>
+
+  <section class="wrap intro">
+    <Headshot />
     <div class="story">
-      <span class="mono ink">story <span class="sample">placeholder</span></span>
       <p class="lede">
-        I'm a {site.title.toLowerCase()} in {site.location}. I build the platforms that move and store data, and the AI systems that
-        sit on top of them. I'm working toward an M.S. in Artificial Intelligence at Johns Hopkins.
+        I'm a senior data engineer who builds the platforms that move and store data, and the AI systems that sit on top of
+        them. I like walking into a messy problem, finding the structure in it, and leaving behind something simple that
+        people trust.
       </p>
+      <p class="muted">
+        Right now I'm the first data engineer at HRL Laboratories, where I designed the data platform behind a research
+        cleanroom. Before that I built the data backend and a production RAG agent at Katch. I'm also working toward an
+        M.S. in Artificial Intelligence at Johns Hopkins.
+      </p>
+      <dl class="facts">
+        {facts.map((f) => (
+          <div><dt class="mono muted">{f.k}</dt><dd>{f.v}</dd></div>
+        ))}
+      </dl>
       <div class="row">
         <a class="btn btn-primary" href={site.resume}>Download résumé</a>
-        <a class="btn btn-ghost" href="/contact/">Get in touch</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
       </div>
     </div>
   </section>
 
   <section class="wrap sub">
-    <h2 class="h-section">Path</h2>
-    <ol class="timeline">
-      {timeline.map((t) => (
-        <li><span class="mono muted">{t.when}</span><b>{t.where}</b><p>{t.what}</p></li>
+    <div class="head"><h2 class="h-section">Experience</h2><span class="mono muted">2021 – now</span></div>
+    <ol class="xp">
+      {experience.map((e) => (
+        <li class="panel">
+          <div class="org">
+            <b>{e.org}</b>
+            <span class="mono muted">{e.note}</span>
+          </div>
+          <ul class="roles">
+            {e.roles.map((r) => (
+              <li><span class="ink">{r.title}</span><span class="mono muted">{r.when}</span></li>
+            ))}
+          </ul>
+          <ul class="points">{e.points.map((p) => <li>{p}</li>)}</ul>
+          <div class="tags">{e.tags.map((t) => <span class="tag">{t}</span>)}</div>
+        </li>
       ))}
     </ol>
   </section>
@@ -53,68 +132,141 @@ const timeline = [
       ))}
     </div>
   </section>
+
+  <section class="wrap sub">
+    <h2 class="h-section">Education</h2>
+    <ul class="edu">
+      {education.map((e) => (
+        <li class="panel"><b>{e.school}</b><span>{e.what}</span><span class="mono muted">{e.when}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap sub" id="contact">
+    <div class="head"><h2 class="h-section">Contact</h2><span class="mono muted">{site.location} · {site.coords}</span></div>
+    <p class="muted open">Open to Data Engineer, Data Infrastructure, Software Engineer and AI Engineer roles.</p>
+    <ul class="channels">
+      {channels.map((c) => (
+        <li>
+          <a class="panel" href={c.href} rel={c.href.startsWith('http') ? 'me noopener' : undefined}>
+            <span class="mono ink">{c.label}</span>
+            <span class="v">{c.value}</span>
+            <span class="mono muted">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Base>
 
 <style>
-  .about {
+  .intro {
     display: grid;
     gap: 32px;
     grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .intro > :global(.shot) {
+    max-width: 300px;
   }
   @media (min-width: 800px) {
-    .about {
+    .intro {
       grid-template-columns: 300px minmax(0, 1fr);
     }
   }
-  .headshot {
-    aspect-ratio: 4 / 5;
-    max-width: 300px;
-    display: grid;
-    place-items: center;
-    background: repeating-linear-gradient(135deg, var(--color-surface) 0 12px, var(--color-surface-2) 12px 24px);
-  }
   .story {
     display: grid;
-    gap: 20px;
+    gap: 18px;
     align-content: start;
+  }
+  .story p {
+    margin: 0;
+    max-width: 62ch;
+  }
+  .facts {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+    gap: 1px;
+    background: var(--color-line);
+    border: 1px solid var(--color-line);
+  }
+  .facts div {
+    background: var(--color-surface);
+    padding: 10px 12px;
+    display: grid;
+    gap: 2px;
+  }
+  .facts dt {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .facts dd {
+    margin: 0;
+    font-weight: 650;
   }
   .sub {
     padding-top: 48px;
     display: grid;
     gap: 16px;
   }
-  .timeline {
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .xp {
     list-style: none;
     margin: 0;
     padding: 0;
-    border-left: 2px solid var(--color-line);
     display: grid;
-    gap: 20px;
+    gap: 12px;
   }
-  .timeline li {
-    padding-left: 18px;
-    position: relative;
+  .xp > li {
+    padding: 18px;
     display: grid;
-    gap: 2px;
+    gap: 12px;
+    border-left: 3px solid var(--color-accent);
   }
-  .timeline li::before {
-    content: '';
-    position: absolute;
-    left: -6px;
-    top: 4px;
-    width: 10px;
-    height: 10px;
-    background: var(--color-accent);
+  .org {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
   }
-  .timeline b {
+  .org b {
     font-stretch: 112%;
-    font-weight: 760;
-    font-size: 18px;
+    font-weight: 780;
+    font-size: 20px;
     text-transform: uppercase;
+    line-height: 1.1;
   }
-  .timeline p {
+  .roles {
+    list-style: none;
     margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+  .roles li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 12px;
+    font-weight: 650;
+  }
+  .points {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
     color: var(--color-muted);
+  }
+  .points li::marker {
+    color: var(--color-accent);
   }
   .skills {
     display: grid;
@@ -126,5 +278,60 @@ const timeline = [
     display: grid;
     gap: 10px;
     align-content: start;
+  }
+  .edu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 12px;
+  }
+  .edu li {
+    padding: 16px;
+    display: grid;
+    gap: 4px;
+  }
+  .edu b {
+    font-stretch: 108%;
+    font-weight: 760;
+  }
+  .open {
+    margin: 0;
+  }
+  .channels {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    max-width: 720px;
+  }
+  .channels a {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 18px;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  @media (max-width: 560px) {
+    .channels a {
+      grid-template-columns: 70px minmax(0, 1fr) auto;
+      gap: 12px;
+    }
+    .v {
+      font-size: 15px !important;
+    }
+  }
+  .channels a:hover {
+    border-color: var(--color-accent);
+  }
+  .v {
+    font-stretch: 105%;
+    font-weight: 650;
+    font-size: 17px;
+    overflow-wrap: anywhere;
   }
 </style>

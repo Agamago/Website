@@ -4,7 +4,6 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { labProjects } from '../../data/site';
-const live = labProjects.filter((p) => p.status === 'live').length;
 ---
 <Base title="Lab" description="Hands-on demos and side projects: lakehouse, RAG, SQL and pipeline tools you can try in the browser.">
   <PageHead
@@ -13,11 +12,32 @@ const live = labProjects.filter((p) => p.status === 'live').length;
     motto={mottos.lab}
     lede="Hands-on demos and side projects. Every demo shows its input, the transform, and the output, with the code one click away."
   >
-    <span class="mono muted">{live} live · {labProjects.length - live} in the build queue</span>
+    <span class="mono muted">{labProjects.length} projects in the build queue</span>
   </PageHead>
   <section class="wrap">
     <div class="grid-cards">
       {labProjects.map((p, i) => <ProjectCard project={p} featured={i === 0} />)}
     </div>
+    <a class="panel preview" href="/lab/medallion/">
+      <span class="mono ink">preview</span>
+      <span>Early lakehouse sketch: step sample data through bronze, silver and gold.</span>
+      <span class="mono muted">→</span>
+    </a>
   </section>
 </Base>
+
+<style>
+  .preview {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 14px 16px;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .preview:hover {
+    border-color: var(--color-accent);
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+import { site } from '../data/site';
+interface Props {
+  size?: 'sm' | 'lg';
+}
+const { size = 'lg' } = Astro.props;
+---
+<figure class:list={['panel', 'crop', 'shot', size]}>
+  <div class="frame">
+    <img src="/img/joey-sheridan.jpg" alt={`Portrait of ${site.name}`} width="354" height="354" loading="eager" decoding="async" />
+    <span class="scan" aria-hidden="true"></span>
+  </div>
+  <figcaption class="mono">
+    <span><span class="ink">ID</span> // J. SHERIDAN</span>
+    <span class="ok">● verified</span>
+  </figcaption>
+</figure>
+
+<style>
+  .shot {
+    margin: 0;
+    padding: 8px;
+    display: grid;
+    gap: 8px;
+    width: 100%;
+  }
+  .frame {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--color-surface-2);
+    /* Same chamfer as the primary button. */
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  }
+  .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    /* Pull the photo toward the site's cool, low-saturation palette. */
+    filter: saturate(0.55) contrast(1.08) brightness(0.95);
+  }
+  .frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 12, 15, 0) 55%, rgba(10, 12, 15, 0.55) 100%);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  .scan {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(10, 12, 15, 0.18) 0 1px, transparent 1px 3px);
+    pointer-events: none;
+  }
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+    text-transform: uppercase;
+  }
+  .ok {
+    color: var(--color-accent);
+  }
+</style>

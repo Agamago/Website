@@ -7,10 +7,8 @@ export const site = {
   education: 'M.S. AI · Johns Hopkins (in progress)',
   resume: '/Joey_Sheridan_Resume.pdf',
   github: 'https://github.com/Agamago',
-  // Set once the LinkedIn profile refresh is done.
-  linkedin: null as string | null,
-  // Set at build time (see .env.example); hidden when unset.
-  email: (import.meta.env.PUBLIC_CONTACT_EMAIL as string | undefined) || null,
+  linkedin: 'https://www.linkedin.com/in/joey-sheridan-23678b1a0' as string | null,
+  email: 'joeysheridan11@gmail.com' as string | null,
 };
 
 export const nav = [
@@ -18,7 +16,6 @@ export const nav = [
   { n: '02', label: 'Lab', href: '/lab/' },
   { n: '03', label: 'Notes', href: '/notes/' },
   { n: '04', label: 'About', href: '/about/' },
-  { n: '05', label: 'Contact', href: '/contact/' },
 ];
 
 export type Project = {
@@ -33,19 +30,10 @@ export type Project = {
 };
 
 // Each lab project gets its own repo later; until then these are placeholders.
+// Each lab project gets its own repo later; until then these are placeholders.
 export const labProjects: Project[] = [
   {
     id: 'lab / 01',
-    title: 'Medallion stepper',
-    motto: 'Every layer earns more trust.',
-    blurb: 'Step raw readings through bronze, silver and gold, with the SQL at each layer.',
-    kind: 'Demo',
-    status: 'live',
-    href: '/lab/medallion/',
-    tags: ['SQL', 'Data modeling', 'Data quality'],
-  },
-  {
-    id: 'lab / 02',
     title: 'Home lakehouse',
     motto: 'Design for the domain. Engineer for scale.',
     blurb: 'Bronze, silver and gold on a home server, end to end, with live dashboards.',
@@ -54,7 +42,7 @@ export const labProjects: Project[] = [
     tags: ['Iceberg', 'Trino', 'dbt', 'Airflow'],
   },
   {
-    id: 'lab / 03',
+    id: 'lab / 02',
     title: 'Ask my résumé',
     motto: 'Give AI senses.',
     blurb: 'A small RAG app that answers questions about my experience, with sources.',
@@ -63,23 +51,7 @@ export const labProjects: Project[] = [
     tags: ['RAG', 'Vector search', 'LLM'],
   },
   {
-    id: 'lab / 04',
-    title: 'SQL playground',
-    blurb: 'Run queries in the browser against a sample warehouse.',
-    kind: 'Demo',
-    status: 'planned',
-    tags: ['SQL', 'DuckDB'],
-  },
-  {
-    id: 'lab / 05',
-    title: 'Pipeline visualizer',
-    blurb: 'Watch a DAG run: tasks, retries, and where a bad batch gets stopped.',
-    kind: 'Demo',
-    status: 'planned',
-    tags: ['Airflow', 'Orchestration'],
-  },
-  {
-    id: 'lab / 06',
+    id: 'lab / 03',
     title: 'Second brain',
     blurb: 'A personal knowledge graph that agents can read and extend.',
     kind: 'Project',

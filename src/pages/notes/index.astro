@@ -4,6 +4,7 @@ import PageHead from '../../components/PageHead.astro';
 
 // Planned first posts; each becomes a Markdown file once written.
 const planned = [
+  'My data philosophy, principle by principle',
   'Idempotent ingestion with batched MERGE',
   'Reading SQL Server wait statistics',
   'Medallion layers at home scale',
@@ -11,8 +12,8 @@ const planned = [
   'Evaluating a RAG system before you ship it',
 ];
 ---
-<Base title="Notes" description="Short write-ups on data engineering and applied AI tools and patterns.">
-  <PageHead path={[{ label: 'notes' }]} title="Notes" lede="Short write-ups on tools and patterns. The first posts are on the way." />
+<Base title="Notes" description="Write-ups on data philosophy, data engineering and applied AI tools and patterns.">
+  <PageHead path={[{ label: 'notes' }]} title="Notes" lede="Longer write-ups: deep dives on how I think about data, plus the tools and patterns behind my work. The first posts are on the way." />
   <section class="wrap">
     <ol class="queue">
       {planned.map((t, i) => (
