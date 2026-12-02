@@ -1,4 +1,5 @@
 ---
+import { mottos } from '../../data/philosophy';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { site } from '../../data/site';
@@ -16,7 +17,7 @@ const timeline = [
 ];
 ---
 <Base title="About" description={`About ${site.name}: ${site.title}, data infrastructure and applied AI.`}>
-  <PageHead path={[{ label: 'about' }]} title="About" />
+  <PageHead path={[{ label: 'about' }]} title="About" motto={mottos.about} />
   <section class="wrap about">
     <div class="panel crop headshot"><span class="mono muted">Headshot · 4:5</span></div>
     <div class="story">
