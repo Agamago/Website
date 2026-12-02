@@ -13,6 +13,17 @@ const Tag = p.href ? 'a' : 'div';
     <span class:list={['mono', 'status', { off: p.status !== 'live' }]}>{p.status === 'live' ? `${p.kind} · live` : 'Coming soon'}</span>
   </div>
   <h3>{p.title}</h3>
+  {p.motto && <p class="motto">{p.motto}</p>}
   <p>{p.blurb}</p>
   <div class="tags">{p.tags.map((t) => <span class="tag">{t}</span>)}</div>
 </Tag>
+
+<style>
+  .motto {
+    color: var(--color-accent) !important;
+    font-family: var(--font-mono);
+    font-size: 12px !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+</style>

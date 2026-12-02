@@ -28,6 +28,7 @@ export type Project = {
   kind: 'Demo' | 'Case study' | 'Project';
   status: 'live' | 'planned';
   href?: string;
+  motto?: string;
   tags: string[];
 };
 
@@ -36,6 +37,7 @@ export const labProjects: Project[] = [
   {
     id: 'lab / 01',
     title: 'Medallion stepper',
+    motto: 'Every layer earns more trust.',
     blurb: 'Step raw readings through bronze, silver and gold, with the SQL at each layer.',
     kind: 'Demo',
     status: 'live',
@@ -45,6 +47,7 @@ export const labProjects: Project[] = [
   {
     id: 'lab / 02',
     title: 'Home lakehouse',
+    motto: 'Design for the domain. Engineer for scale.',
     blurb: 'Bronze, silver and gold on a home server, end to end, with live dashboards.',
     kind: 'Project',
     status: 'planned',
@@ -53,6 +56,7 @@ export const labProjects: Project[] = [
   {
     id: 'lab / 03',
     title: 'Ask my résumé',
+    motto: 'Give AI senses.',
     blurb: 'A small RAG app that answers questions about my experience, with sources.',
     kind: 'Demo',
     status: 'planned',
@@ -111,27 +115,3 @@ export const workProjects: Project[] = [
   },
 ];
 
-// Joey's data philosophies. The first one is the home headline; `hit` is the accent part.
-// Draft wording (2026-12-01), pending Joey's final picks.
-export const philosophies = [
-  {
-    lead: 'Good data is',
-    hit: 'inconvenient.',
-    line: 'The most valuable data tells you what you didn’t want to hear.',
-  },
-  {
-    lead: 'Models inherit',
-    hit: 'their data.',
-    line: 'An intelligent system is only as strong as the data it learns from.',
-  },
-  {
-    lead: 'Make the right way',
-    hit: 'the only way.',
-    line: 'Keys, constraints and idempotent loads enforce best practice by design, not by memo.',
-  },
-  {
-    lead: 'Be wrong fast.',
-    hit: 'Pivot faster.',
-    line: 'The only way to be right every time is to change your mind when the evidence does.',
-  },
-];

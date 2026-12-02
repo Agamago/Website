@@ -3,13 +3,27 @@ import Crumbs from './Crumbs.astro';
 interface Props {
   path: { label: string; href?: string }[];
   title: string;
+  motto?: string;
   lede?: string;
 }
-const { path, title, lede } = Astro.props;
+const { path, title, motto, lede } = Astro.props;
 ---
 <header class="wrap page-head">
   <Crumbs path={path} />
   <h1 class="display">{title}</h1>
+  {motto && <p class="motto">{motto}</p>}
   {lede && <p class="lede muted">{lede}</p>}
   <slot />
 </header>
+
+<style>
+  .motto {
+    margin: 0;
+    color: var(--color-accent);
+    font-stretch: 118%;
+    font-weight: 800;
+    font-size: clamp(18px, 2.4vw, 26px);
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+</style>
